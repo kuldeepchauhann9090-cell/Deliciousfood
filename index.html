@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delicious Food | Homemade Recipes by Shobha Chauhan, Meerut</title>
+<meta name="description" content="Delicious Food is a home kitchen in Shiv Shakti Vihar, Garh Road, Meerut, serving fresh pav bhaji, Oreo Swiss rolls, cheese pizza pockets, tricolor pasta and chocolate Oreo balls. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23F0A202'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23C1440E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E3;
+    --cream-dark:#F2E2BF;
+    --ink:#2A2015;
+    --marigold:#F0A202;
+    --tomato:#C1440E;
+    --leaf:#5B7B4B;
+    --radius:18px;
+    --shadow: 0 10px 30px rgba(42,32,21,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Mukta',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{margin:0;font-family:'Mukta',sans-serif;font-weight:800;}
+  .display{font-family:'Yatra One',cursive;font-weight:400;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;color:var(--tomato);margin-bottom:14px;
+  }
+  .petal{width:14px;height:14px;flex:0 0 auto;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 26px;border-radius:100px;font-weight:700;font-size:15.5px;
+    border:2px solid transparent;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-fill{background:var(--tomato);color:var(--cream);box-shadow:0 8px 20px rgba(193,68,14,.35);}
+  .btn-fill:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(193,68,14,.42);}
+  .btn-outline{background:transparent;border-color:var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+  .btn-small{padding:9px 16px;font-size:13.5px;border-radius:100px;}
+  .btn-ghost-yellow{background:var(--marigold);color:var(--ink);}
+  .btn-ghost-yellow:hover{transform:translateY(-2px);}
+  .icon{width:18px;height:18px;flex:0 0 auto;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(251,243,227,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(42,32,21,.08);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .logo span{font-family:'Yatra One',cursive;font-size:22px;color:var(--tomato);}
+  nav.main-nav{display:flex;gap:28px;}
+  nav.main-nav a{font-weight:600;font-size:15px;position:relative;padding:4px 0;}
+  nav.main-nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--tomato);transition:width .2s ease;}
+  nav.main-nav a:hover::after{width:100%;}
+  .header-actions{display:flex;align-items:center;gap:12px;}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .hamburger span{display:block;width:24px;height:2.5px;background:var(--ink);margin:5px 0;border-radius:2px;}
+  .mobile-nav{display:none;flex-direction:column;padding:8px 24px 20px;gap:14px;background:var(--cream);border-bottom:1px solid rgba(42,32,21,.08);}
+  .mobile-nav a{font-weight:600;font-size:16px;}
+  .mobile-nav.open{display:flex;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:64px 0 120px;overflow:visible;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero-copy h1{font-size:44px;line-height:1.14;margin-bottom:20px;}
+  .hero-copy h1 .accent{font-family:'Yatra One',cursive;color:var(--tomato);font-weight:400;}
+  .proof-line{font-size:15.5px;color:#584a37;margin-bottom:30px;max-width:440px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+  .hero-visual{position:relative;}
+  .plate-frame{
+    position:relative;border-radius:50%;
+    padding:14px;
+    background:var(--cream-dark);
+    clip-path: polygon(50% 0%, 61% 4%, 72% 2%, 80% 10%, 91% 12%, 94% 22%, 100% 30%, 96% 40%, 100% 50%, 96% 60%, 100% 70%, 94% 78%, 91% 88%, 80% 90%, 72% 98%, 61% 96%, 50% 100%, 39% 96%, 28% 98%, 20% 90%, 9% 88%, 6% 78%, 0% 70%, 4% 60%, 0% 50%, 4% 40%, 0% 30%, 6% 22%, 9% 12%, 20% 10%, 28% 2%, 39% 4%);
+    box-shadow:var(--shadow);
+  }
+  .plate-frame img{border-radius:50%;aspect-ratio:1/1;object-fit:cover;}
+  .hero-badge{
+    position:absolute;bottom:-18px;left:-18px;background:var(--marigold);color:var(--ink);
+    padding:14px 18px;border-radius:16px;font-weight:800;font-size:14px;box-shadow:var(--shadow);
+    transform:rotate(-6deg);
+  }
+  .hero-badge small{display:block;font-weight:600;font-size:11px;opacity:.75;}
+
+  /* ---------- Trust strip (layout-breaking) ---------- */
+  .trust-strip{
+    position:relative;margin-top:-72px;z-index:5;
+    background:var(--ink);color:var(--cream);
+    transform:rotate(-1.4deg);
+    box-shadow:0 20px 40px rgba(42,32,21,.25);
+  }
+  .trust-inner{transform:rotate(1.4deg);}
+  .trust-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 24px;}
+  .trust-item{text-align:center;}
+  .trust-item b{display:block;font-size:30px;font-family:'Yatra One',cursive;color:var(--marigold);}
+  .trust-item span{font-size:12.5px;letter-spacing:.04em;opacity:.85;}
+
+  /* ---------- Section basics ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin-bottom:50px;}
+  .section-head h2{font-size:34px;}
+  .divider{display:flex;justify-content:center;gap:10px;margin:0 0 50px;}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(120px,auto);gap:20px;
+  }
+  .service-card{
+    background:var(--cream-dark);border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);
+    border:1px solid rgba(42,32,21,.06);
+  }
+  .service-card.big{grid-column:span 3;grid-row:span 2;background:var(--ink);color:var(--cream);}
+  .service-card.big .price{color:var(--marigold);}
+  .service-card.big .service-desc{color:#e6dcc8;}
+  .service-card.med{grid-column:span 3;}
+  .service-card.small{grid-column:span 2;}
+  .service-icon{width:40px;height:40px;}
+  .service-card h3{font-size:20px;}
+  .service-desc{font-size:14.5px;color:#5c4d38;flex-grow:1;}
+  .price{font-weight:800;font-size:19px;color:var(--tomato);}
+  .service-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+
+  /* ---------- About ---------- */
+  .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start;}
+  .avatar-circle{
+    width:120px;height:120px;border-radius:50%;background:var(--marigold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-family:'Yatra One',cursive;
+    font-size:40px;font-weight:400;margin-bottom:24px;box-shadow:var(--shadow);
+  }
+  .about-copy p{margin:0 0 16px;color:#463a29;}
+  .diffs{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .diffs li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;}
+  .diffs .petal{margin-top:3px;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:16px;grid-auto-rows:140px;
+  }
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:14px;}
+  .gallery-grid .g1{grid-column:span 3;grid-row:span 2;}
+  .gallery-grid .g2{grid-column:span 3;}
+  .gallery-grid .g3{grid-column:span 2;}
+  .gallery-grid .g4{grid-column:span 2;grid-row:span 2;}
+  .gallery-grid .g5{grid-column:span 2;}
+  .gallery-grid .g6{grid-column:span 3;}
+  .gallery-grid .g7{grid-column:span 3;}
+
+  /* ---------- Testimonials ---------- */
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .t-card{background:var(--cream-dark);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);}
+  .stars{display:flex;gap:3px;margin-bottom:14px;}
+  .stars svg{width:16px;height:16px;}
+  .t-card p{font-size:15px;color:#463a29;margin:0 0 18px;}
+  .t-who{font-weight:800;font-size:14.5px;}
+  .t-who span{display:block;font-weight:500;font-size:12.5px;color:#7a6a52;}
+
+  /* ---------- Pricing ---------- */
+  .price-list{max-width:720px;}
+  .price-row{
+    display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;
+    border-bottom:1px dashed rgba(42,32,21,.25);gap:20px;
+  }
+  .price-row .name{font-weight:700;font-size:17px;}
+  .price-row .note{display:block;font-size:13px;font-weight:400;color:#7a6a52;margin-top:2px;}
+  .price-row .amount{font-family:'Yatra One',cursive;font-size:22px;color:var(--tomato);white-space:nowrap;}
+
+  /* ---------- Contact ---------- */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .map-frame{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:6px solid var(--cream-dark);}
+  .map-frame iframe{width:100%;height:340px;border:0;display:block;}
+  .hours-table{width:100%;border-collapse:collapse;margin:20px 0;}
+  .hours-table td{padding:8px 0;font-size:15px;border-bottom:1px solid rgba(42,32,21,.08);}
+  .hours-table td:last-child{text-align:right;font-weight:700;color:var(--tomato);}
+  .contact-methods{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px;}
+  .contact-methods li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;}
+  .contact-methods .icon-circ{width:38px;height:38px;border-radius:50%;background:var(--marigold);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .contact-methods .icon-circ svg{width:18px;height:18px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:var(--cream);padding:64px 0 30px;margin-top:20px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:50px;}
+  .footer-brand .logo span{color:var(--marigold);}
+  .footer-brand p{max-width:280px;color:#cabfa8;font-size:14.5px;margin-top:12px;}
+  .footer-links{display:flex;gap:60px;flex-wrap:wrap;}
+  .footer-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;color:var(--marigold);}
+  .footer-col a{display:block;margin-bottom:10px;font-size:14.5px;color:#e6dcc8;}
+  .footer-cta{background:#3a2e1e;border-radius:var(--radius);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;margin-bottom:34px;}
+  .footer-cta h3{font-size:20px;color:var(--cream);}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;border-top:1px solid rgba(251,243,227,.12);font-size:13px;color:#a3987f;}
+  .credit{font-size:11px;text-transform:lowercase;color:#7a6f5a;margin-top:6px;}
+
+  /* ---------- Sticky mobile bar ---------- */
+  .sticky-bar{display:none;}
+
+  /* ---------- Divider petals row helper ---------- */
+  .petal-row{display:flex;gap:12px;align-items:center;justify-content:center;opacity:.8;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;}
+    .hero-visual{max-width:420px;margin:0 auto;}
+    .trust-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(4,1fr);}
+    .service-card.big{grid-column:span 4;grid-row:span 1;}
+    .service-card.med{grid-column:span 2;}
+    .service-card.small{grid-column:span 2;}
+    .about .wrap{grid-template-columns:1fr;}
+    .testimonials-grid{grid-template-columns:1fr 1fr;}
+    .contact .wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:820px){
+    nav.main-nav{display:none;}
+    .hamburger{display:block;}
+    .hero{padding:40px 0 100px;}
+    .hero-copy h1{font-size:34px;}
+    .trust-strip{transform:rotate(0);margin-top:-40px;}
+    .trust-inner{transform:rotate(0);}
+    .trust-strip .wrap{padding:24px;}
+    .gallery-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:110px;}
+    .gallery-grid .g1,.gallery-grid .g4{grid-column:span 4;grid-row:span 1;height:220px;}
+    .gallery-grid .g2,.gallery-grid .g3,.gallery-grid .g5,.gallery-grid .g6,.gallery-grid .g7{grid-column:span 2;}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .diffs{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+    .footer-cta{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 18px;}
+    .hero-copy h1{font-size:28px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .service-card.big{grid-column:span 2;}
+    .service-card.med, .service-card.small{grid-column:span 2;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid .g1,.gallery-grid .g2,.gallery-grid .g3,.gallery-grid .g4,.gallery-grid .g5,.gallery-grid .g6,.gallery-grid .g7{grid-column:span 2;height:170px;}
+    body{padding-bottom:74px;}
+    .sticky-bar{
+      display:flex;position:fixed;bottom:0;left:0;right:0;z-index:200;
+      background:var(--ink);padding:10px 14px;gap:10px;
+      box-shadow:0 -6px 20px rgba(0,0,0,.2);
+    }
+    .sticky-bar .btn{flex:1;padding:13px 10px;font-size:14px;}
+    .footer-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-inner wrap">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="28" fill="#F0A202"/>
+        <circle cx="30" cy="30" r="10" fill="#C1440E"/>
+        <g stroke="#2A2015" stroke-width="2" stroke-linecap="round">
+          <path d="M30 8 L30 16"/><path d="M30 44 L30 52"/>
+          <path d="M8 30 L16 30"/><path d="M44 30 L52 30"/>
+        </g>
+      </svg>
+      Delicious <span>Food</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-outline btn-small" href="tel:+918445921145">Call</a>
+      <a class="btn btn-fill btn-small" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%20found%20Delicious%20Food%20online%20and%20wanted%20to%20ask%20about%20your%20menu." target="_blank" rel="noopener">WhatsApp</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top"></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        Home Kitchen &middot; Shiv Shakti Vihar, Meerut
+      </div>
+      <h1>Homemade recipes, <span class="accent">cooked with love</span>, ready when you are.</h1>
+      <p class="proof-line">Fresh pav bhaji, Oreo Swiss rolls and more — made to order in Shobha Chauhan's kitchen since 2022. Open 24 hours, so cravings never have to wait.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20some%20homemade%20food.%20Can%20you%20share%20today%27s%20menu%3F" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 3C9.4 3 4 8.38 4 15c0 2.34.66 4.53 1.8 6.4L4 29l7.8-1.7A11.9 11.9 0 0 0 16.02 27C22.64 27 28 21.62 28 15S22.64 3 16.02 3zm0 21.8c-1.9 0-3.68-.5-5.24-1.4l-.38-.22-4.24.92.9-4.14-.24-.4A9.75 9.75 0 0 1 6.2 15c0-5.4 4.42-9.8 9.82-9.8S25.8 9.6 25.8 15s-4.4 9.8-9.78 9.8zm5.4-7.36c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.16-.17.2-.34.22-.64.08-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.03-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.5.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.66-1.6-.9-2.2-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.53.08-.8.38-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.26 5.16 4.56.72.3 1.28.5 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2-1.4.25-.7.25-1.28.18-1.4-.08-.13-.27-.2-.57-.35z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="tel:+918445921145">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Shobha
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="plate-frame">
+        <img src="https://i.ibb.co/KjzPQ0bG/1000111746.png" alt="A signature Delicious Food homemade snack plate" loading="lazy">
+      </div>
+      <div class="hero-badge">4+ years<small>serving Meerut homes</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust-strip">
+  <div class="wrap trust-inner">
+    <div class="trust-item"><b>2022</b><span>Kitchen started</span></div>
+    <div class="trust-item"><b>5+</b><span>Signature recipes</span></div>
+    <div class="trust-item"><b>24/7</b><span>Always open for orders</span></div>
+    <div class="trust-item"><b>100%</b><span>Homemade, no shortcuts</span></div>
+  </div>
+</div>
+
+<!-- ============ MENU / SERVICES ============ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        On the menu today
+      </div>
+      <h2>Small-batch favourites, made fresh to order</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card big">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#F0A202" stroke-width="2"><circle cx="24" cy="24" r="18"/><path d="M14 24h20M24 14v20" stroke-linecap="round"/></svg>
+        <h3>Pav Bhaji</h3>
+        <p class="service-desc">Buttery mashed veg bhaji, slow-cooked with Shobha's own masala, served hot with toasted pav. Our most-ordered dish, every single week.</p>
+        <div class="price">₹120 <span style="font-size:13px;font-weight:500;color:#cabfa8;">/ plate</span></div>
+        <div class="service-actions">
+          <a class="btn btn-small btn-ghost-yellow" href="https://youtube.com/shorts/8vot8_SfK-E?si=bFE8MmtXKqgwF6qu" target="_blank" rel="noopener">Watch Recipe</a>
+          <a class="btn btn-small btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20Pav%20Bhaji.%20Please%20share%20details." target="_blank" rel="noopener">Order</a>
+        </div>
+      </div>
+
+      <div class="service-card med">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C1440E" stroke-width="2"><rect x="8" y="14" width="32" height="20" rx="10"/><path d="M8 24h32" stroke-dasharray="3 3"/></svg>
+        <h3>Oreo Swiss Roll</h3>
+        <p class="service-desc">Soft vanilla sponge rolled with whipped cream and crushed Oreo — a party favourite.</p>
+        <div class="price">₹250 <span style="font-size:13px;color:#7a6a52;">/ whole roll</span></div>
+        <div class="service-actions">
+          <a class="btn btn-small btn-outline" href="https://youtube.com/shorts/fKqmFaq7Dgw?si=EYEvSOyG_aJSEaGu" target="_blank" rel="noopener">Watch Recipe</a>
+          <a class="btn btn-small btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20an%20Oreo%20Swiss%20Roll.%20Please%20share%20details." target="_blank" rel="noopener">Order</a>
+        </div>
+      </div>
+
+      <div class="service-card small">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C1440E" stroke-width="2"><path d="M24 6L42 18L24 42L6 18Z"/></svg>
+        <h3>Cheese Pizza Pocket</h3>
+        <p class="service-desc">Crisp golden pocket stuffed with gooey cheese and pizza masala.</p>
+        <div class="price">₹80 <span style="font-size:13px;color:#7a6a52;">/ piece</span></div>
+        <div class="service-actions">
+          <a class="btn btn-small btn-outline" href="https://youtube.com/shorts/AqNyJZeRW5o?si=U1waDF5sAUn9oQFU" target="_blank" rel="noopener">Watch</a>
+          <a class="btn btn-small btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20Cheese%20Pizza%20Pockets.%20Please%20share%20details." target="_blank" rel="noopener">Order</a>
+        </div>
+      </div>
+
+      <div class="service-card small">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#5B7B4B" stroke-width="2"><path d="M8 12c8 6 24 6 32 0M8 24c8 6 24 6 32 0M8 36c8 6 24 6 32 0"/></svg>
+        <h3>Tricolor Pasta</h3>
+        <p class="service-desc">Red, white and green pasta tossed in a creamy homemade sauce — a kids' favourite.</p>
+        <div class="price">₹150 <span style="font-size:13px;color:#7a6a52;">/ plate</span></div>
+        <div class="service-actions">
+          <a class="btn btn-small btn-outline" href="https://youtube.com/shorts/yyAt1O5WDug?si=IQBOVp8LI7Fa3F8W" target="_blank" rel="noopener">Watch</a>
+          <a class="btn btn-small btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20Tricolor%20Pasta.%20Please%20share%20details." target="_blank" rel="noopener">Order</a>
+        </div>
+      </div>
+
+      <div class="service-card med">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C1440E" stroke-width="2"><circle cx="16" cy="24" r="8"/><circle cx="32" cy="24" r="8"/></svg>
+        <h3>Chocolate Oreo Balls</h3>
+        <p class="service-desc">No-bake bites of crushed Oreo and chocolate, rolled by hand — the perfect quick treat.</p>
+        <div class="price">₹200 <span style="font-size:13px;color:#7a6a52;">/ box of 6</span></div>
+        <div class="service-actions">
+          <a class="btn btn-small btn-outline" href="https://youtube.com/shorts/sSiAFJKMcks?si=HeE-nSmWtDKmYDVn" target="_blank" rel="noopener">Watch Recipe</a>
+          <a class="btn btn-small btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20Chocolate%20Oreo%20Balls.%20Please%20share%20details." target="_blank" rel="noopener">Order</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="petal-row">
+  <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+  <svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+  <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <div class="avatar-circle">SC</div>
+      <h2 style="font-size:30px;margin-bottom:6px;">Shobha Chauhan</h2>
+      <p style="color:#7a6a52;font-weight:600;">Founder &amp; Home Chef, Delicious Food</p>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        Our story
+      </div>
+      <p>I started Delicious Food from my own kitchen in Shiv Shakti Vihar back in 2022. It began the way most good recipes do — with my mother's cooking, and a habit of tweaking her dishes until they became my own.</p>
+      <p>What started as pav bhaji for the family on Sunday evenings slowly turned into swiss rolls, pizza pockets and pasta for neighbours, and then for anyone who found us on WhatsApp or Instagram. Every order is still cooked in the same kitchen, in small batches, the same way I'd cook for my own family.</p>
+      <p>My promise is simple: honest ingredients, no shortcuts, and food that tastes like it was made by someone who actually cares whether you enjoy it.</p>
+      <ul class="diffs">
+        <li><svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><circle cx="12" cy="12" r="10"/></svg> Cooked fresh per order, never pre-made</li>
+        <li><svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><circle cx="12" cy="12" r="10"/></svg> Simple, honest home-kitchen ingredients</li>
+        <li><svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><circle cx="12" cy="12" r="10"/></svg> Open round the clock for orders</li>
+        <li><svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><circle cx="12" cy="12" r="10"/></svg> Recipes shared openly on video</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" style="background:var(--cream-dark);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        From the kitchen
+      </div>
+      <h2>A peek at what's cooking</h2>
+    </div>
+    <div class="gallery-grid">
+      <img class="g1" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop" alt="Fresh pav bhaji plated with butter and pav" loading="lazy">
+      <img class="g2" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&auto=format&fit=crop" alt="Tricolor pasta tossed in creamy sauce" loading="lazy">
+      <img class="g3" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&auto=format&fit=crop" alt="Homemade Indian snacks on a plate" loading="lazy">
+      <img class="g4" src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=800&auto=format&fit=crop" alt="Chocolate Oreo balls stacked on a plate" loading="lazy">
+      <img class="g5" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop" alt="Cheesy pizza pocket close up" loading="lazy">
+      <img class="g6" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop" alt="Swiss roll slices with cream filling" loading="lazy">
+      <img class="g7" src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=800&auto=format&fit=crop" alt="Home kitchen preparing fresh snacks" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        What neighbours say
+      </div>
+      <h2>Real orders, real reviews</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="t-card">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+        </div>
+        <p>"Ordered the pav bhaji on a whim at 11pm and honestly it tasted better than most restaurants near Garh Road. Butter was just right, not too oily."</p>
+        <div class="t-who">Ritika Sharma <span>Shiv Shakti Vihar</span></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+        </div>
+        <p>"Got the chocolate Oreo balls for my daughter's birthday, whole box finished in ten minutes. Shobha ji even packed them nicely without me asking."</p>
+        <div class="t-who">Anil Tyagi <span>Garh Road</span></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 7.1-.7z"/></svg>
+        </div>
+        <p>"We're regulars for the tricolor pasta now, my kids ask for it every weekend. WhatsApp ordering makes it so easy, reply comes within minutes."</p>
+        <div class="t-who">Preeti Malik <span>Meerut Cantt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" style="background:var(--cream-dark);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#C1440E"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        Simple pricing
+      </div>
+      <h2>What it costs — no surprises</h2>
+    </div>
+    <div class="price-list">
+      <div class="price-row">
+        <div class="name">Pav Bhaji<span class="note">Per plate, with butter pav</span></div>
+        <div class="amount">₹120</div>
+      </div>
+      <div class="price-row">
+        <div class="name">Oreo Swiss Roll<span class="note">Whole roll, serves 4–5</span></div>
+        <div class="amount">₹250</div>
+      </div>
+      <div class="price-row">
+        <div class="name">Cheese Pizza Pocket<span class="note">Per piece</span></div>
+        <div class="amount">₹80</div>
+      </div>
+      <div class="price-row">
+        <div class="name">Tricolor Pasta<span class="note">Per plate</span></div>
+        <div class="amount">₹150</div>
+      </div>
+      <div class="price-row">
+        <div class="name">Chocolate Oreo Balls<span class="note">Box of 6</span></div>
+        <div class="amount">₹200</div>
+      </div>
+    </div>
+    <p style="margin-top:24px;color:#7a6a52;font-size:14px;">Prices may vary slightly with quantity or customisation — confirm on WhatsApp before ordering.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">
+        <svg class="petal" viewBox="0 0 24 24" fill="#F0A202"><path d="M12 2C9 6 9 10 12 12C15 10 15 6 12 2Z"/><path d="M12 22C15 18 15 14 12 12C9 14 9 18 12 22Z"/><path d="M2 12C6 9 10 9 12 12C10 15 6 15 2 12Z"/><path d="M22 12C18 9 14 9 12 12C14 15 18 15 22 12Z"/></svg>
+        Find us
+      </div>
+      <h2 style="font-size:32px;margin-bottom:20px;">Shiv Shakti Vihar, Garh Road, Meerut</h2>
+      <table class="hours-table">
+        <tr><td>Everyday</td><td>Open 24 hours</td></tr>
+        <tr><td>Best time to order</td><td>Anytime</td></tr>
+      </table>
+      <ul class="contact-methods">
+        <li>
+          <span class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2015" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <a href="tel:+918445921145">+91 84459 21145</a>
+        </li>
+        <li>
+          <span class="icon-circ"><svg viewBox="0 0 32 32" fill="#2A2015"><path d="M16.02 3C9.4 3 4 8.38 4 15c0 2.34.66 4.53 1.8 6.4L4 29l7.8-1.7A11.9 11.9 0 0 0 16.02 27C22.64 27 28 21.62 28 15S22.64 3 16.02 3z"/></svg></span>
+          <a href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">+91 84459 21146</a>
+        </li>
+        <li>
+          <span class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2015" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></span>
+          <a href="mailto:Shobhachauhan9814@gmail.com">Shobhachauhan9814@gmail.com</a>
+        </li>
+        <li>
+          <span class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="#2A2015" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+          <a href="https://www.instagram.com/deliciousfood_50" target="_blank" rel="noopener">@deliciousfood_50</a>
+        </li>
+      </ul>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=Shiv%20Shakti%20Vihar%2C%20Garh%20Road%2C%20Meerut&output=embed" loading="lazy" title="Delicious Food location map"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-cta">
+      <h3>Craving something homemade right now?</h3>
+      <a class="btn btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20some%20homemade%20food.%20Can%20you%20share%20today%27s%20menu%3F" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><svg class="logo-mark" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" fill="#F0A202"/><circle cx="30" cy="30" r="10" fill="#C1440E"/></svg>Delicious <span>Food</span></a>
+        <p>Simple, tasty recipes made fresh in a home kitchen in Shiv Shakti Vihar, Meerut — since 2022.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#menu">Menu</a>
+          <a href="#about">About</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Reach us</h4>
+          <a href="tel:+918445921145">Call</a>
+          <a href="https://wa.me/918445921146" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:Shobhachauhan9814@gmail.com">Email</a>
+          <a href="https://www.instagram.com/deliciousfood_50" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="year"></span>
+      <span>Shiv Shakti Vihar, Garh Road, Meerut</span>
+    </div>
+    <div class="credit">built with ❤️ by 21.coders</div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="sticky-bar">
+  <a class="btn btn-outline" style="border-color:#FBF3E3;color:#FBF3E3;" href="tel:+918445921145">Call</a>
+  <a class="btn btn-fill" href="https://wa.me/918445921146?text=Hi%20Shobha!%20I%27d%20like%20to%20order%20some%20homemade%20food." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburgerBtn.addEventListener('click', function(){
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  document.querySelectorAll('.mobile-nav a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileNav.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
